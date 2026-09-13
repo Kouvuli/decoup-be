@@ -1,0 +1,43 @@
+{
+  "origin": "DecoUp project-authored skills; not managed by Matt Pocock upstream updates",
+  "createdOn": "2026-09-06",
+  "skills": [
+    {
+      "name": "mono-to-microservices",
+      "installedPath": ".agents/skills/mono-to-microservices/SKILL.md",
+      "invocation": "model",
+      "managedBy": "project",
+      "livingReference": ".agents/skills/mono-to-microservices/references/project-state.md"
+    },
+    {
+      "name": "update-matt-pocock-skills",
+      "installedPath": ".agents/skills/update-matt-pocock-skills/SKILL.md",
+      "invocation": "model",
+      "managedBy": "project"
+    },
+    {
+      "name": "decoup-be-to-spec",
+      "installedPath": ".agents/skills/decoup-be-to-spec/SKILL.md",
+      "invocation": "user",
+      "managedBy": "project",
+      "derivedFrom": {
+        "repository": "https://github.com/mattpocock/skills",
+        "commit": "3cca18b368ae95cdbdebbff572ccafa662551015",
+        "sourcePath": "skills/engineering/to-spec",
+        "adaptation": "Independent project-owned adaptation; upstream files remain unchanged."
+      }
+    },
+    {
+      "name": "decoup-be-to-ticket",
+      "installedPath": ".agents/skills/decoup-be-to-ticket/SKILL.md",
+      "invocation": "user",
+      "managedBy": "project",
+      "derivedFrom": {
+        "repository": "https://github.com/mattpocock/skills",
+        "commit": "3cca18b368ae95cdbdebbff572ccafa662551015",
+        "sourcePath": "skills/engineering/to-tickets",
+        "adaptation": "Independent project-owned adaptation; upstream files remain unchanged."
+      }
+    }
+  ]
+}

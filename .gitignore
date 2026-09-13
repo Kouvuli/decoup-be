@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+target/
+*.log
+
+# Local discovery and unpublished drafts
+.scratch/**
+!.scratch/**/
+!.scratch/**/README.md
