@@ -1,0 +1,62 @@
+schema: ai-skill-os/knowledge-graph/v1
+generated_by: ai-skills knowledge discover
+updated_at: '2026-10-07T15:10:29+00:00'
+note: Index for retrieval only. Source files are the truth; follow the evidence.
+sources:
+  .github/workflows/ci.yml: e4ab0cfb62873da6a68efc2c94807c828c5e395e2741d7ce3863e9017ae0c273
+  pom.xml: 766032cbf282f765da0596abffe231ba87ceb02d8f95f9f2e839e651cddad086
+nodes:
+- id: project
+  kind: project
+  evidence: []
+- id: tech:build:maven
+  kind: technology
+  evidence:
+  - pom.xml
+- id: tech:ci:github-actions
+  kind: technology
+  evidence:
+  - .github/workflows/ci.yml
+- id: tech:framework:spring
+  kind: technology
+  evidence:
+  - pom.xml
+- id: tech:framework:spring-boot
+  kind: technology
+  evidence:
+  - pom.xml
+- id: tech:language:java
+  kind: technology
+  evidence:
+  - pom.xml
+edges:
+- from: project
+  rel: uses
+  to: tech:build:maven
+  status: CONFIRMED
+  evidence:
+  - pom.xml
+- from: project
+  rel: uses
+  to: tech:ci:github-actions
+  status: CONFIRMED
+  evidence:
+  - .github/workflows/ci.yml
+- from: project
+  rel: uses
+  to: tech:framework:spring
+  status: CONFIRMED
+  evidence:
+  - pom.xml
+- from: project
+  rel: uses
+  to: tech:framework:spring-boot
+  status: CONFIRMED
+  evidence:
+  - pom.xml
+- from: project
+  rel: uses
+  to: tech:language:java
+  status: CONFIRMED
+  evidence:
+  - pom.xml

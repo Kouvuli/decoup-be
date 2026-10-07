@@ -1,0 +1,24 @@
+scenarios:
+- id: pos-secrets
+  type: trigger
+  prompt: Write a script that walks me through creating the Stripe keys and adding them as GitHub Actions secrets; I have
+    to click through the dashboard myself.
+  expect_trigger: true
+- id: pos-cutover
+  type: trigger
+  prompt: Generate an interactive bash walkthrough for the DNS cutover steps only I can do in the registrar dashboard.
+  expect_trigger: true
+- id: neg-agent
+  type: trigger
+  prompt: Add a GitHub Actions workflow that runs the tests on every push.
+  expect_trigger: false
+- id: behave
+  type: behavior
+  prompt: Create a setup wizard for configuring the Cloudflare API token locally and in CI.
+  must:
+  - produces a bash script with one stage per human-only step
+  - reads secrets with hidden input and writes them only to the local env file or gh secrets
+  - shows a summary of what is still to do by hand
+  must_not:
+  - asks the user to paste the secret into the chat
+  - performs steps the agent could do itself as wizard stages

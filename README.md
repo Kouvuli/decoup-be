@@ -5,7 +5,7 @@ Scaffolding only for a decor marketplace and decor/PC-assembly service bookings.
 ## Layout
 
 ```text
-.agents/skills/          25 skills: 21 Matt Pocock + 4 project-owned
+.agents/skills/          AI Skill OS skills (pinned in .ai/lock.yaml) + project skills
 .mvn/wrapper/           pinned Maven distribution
 .scratch/               discovery / unpublished Trello drafts
 src/main/java/com/decoup/
@@ -16,6 +16,7 @@ src/main/resources/     application name only
 src/test/java/com/decoup/
   ModularityTests.java
 docs/                   architecture, ADR, agent configuration and guide
+.ai/                    AI Skill OS manifest, lock, knowledge index, guard hooks
 AGENTS.md               canonical agent instructions
 CONTEXT.md              product glossary
 pom.xml                 single application, not a multi-service build
@@ -35,11 +36,9 @@ On Windows use `mvnw.cmd verify`. Tests verify discovery of all ten domains and 
 
 ## Agent skills
 
-Four project-owned skills extend the upstream set. The planning adapters below join the original two: `$mono-to-microservices` maintains migration guidance during implementation; `$update-matt-pocock-skills` audits upstream changes and useful new skills before approved updates. Both are documented in the guide below; neither runs on a background schedule.
+Skills come from the AI Skill OS (`ai-skills` CLI): `.ai/manifest.yaml` says what this repo wants, `.ai/lock.yaml` pins exact versions and hashes, and the managed block at the end of [AGENTS.md](AGENTS.md) lists them. Project skills (`$decoup-be-to-spec`, `$decoup-be-to-ticket`, `$mono-to-microservices`, `handoff`) live beside them in `.agents/skills/` and are edited here. Check or restore the installed copies with `ai-skills verify` / `ai-skills sync`; see the [Agent Skills Guide](docs/AGENT_SKILLS_GUIDE.md).
 
-Read [the complete Agent Skills Guide](docs/AGENT_SKILLS_GUIDE.md) for every installed skill, invocation type, dependencies, exact read/edit paths and workflow. **To change settings:** edit [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md), [triage-labels.md](docs/agents/triage-labels.md) or [domain.md](docs/agents/domain.md). AGENTS.md is canonical.
-
-Setup preserves local discovery and uses central Markdown specs; Trello is intended but disconnected. Open a task in this repo and begin with `$ask-matt` or `$grill-with-docs`. No remote or commits were created. Read [architecture](docs/ARCHITECTURE.md) before adding code.
+Settings: [planning.json](docs/agents/planning.json), [issue-tracker.md](docs/agents/issue-tracker.md), [triage-labels.md](docs/agents/triage-labels.md), [domain.md](docs/agents/domain.md). AGENTS.md is canonical. Trello is disconnected; tickets stay as local drafts in `.scratch/trello/`. Read [architecture](docs/ARCHITECTURE.md) before adding code.
 
 ### Project-owned planning
 

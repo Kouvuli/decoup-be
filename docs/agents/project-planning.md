@@ -1,6 +1,6 @@
 # backend specifications and Trello tickets
 
-Use `$decoup-be-to-spec` for central specs and `$decoup-be-to-ticket` for execution tickets. These are user-invoked, project-owned adaptations; upstream Matt skills stay untouched. Both live under `.agents/skills/<name>/SKILL.md` and are registered in local-skills.json with their derivation.
+Use `$decoup-be-to-spec` for central specs and `$decoup-be-to-ticket` for execution tickets. These are user-invoked, project-owned skills built on the AI Skill OS `requirements`, `acceptance-criteria` and `planning` skills. Both live under `.agents/skills/<name>/SKILL.md` and are registered in local-skills.json with their derivation.
 
 ## Settings
 

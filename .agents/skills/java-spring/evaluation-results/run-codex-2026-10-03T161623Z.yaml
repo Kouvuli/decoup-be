@@ -1,0 +1,13 @@
+evaluator: runner:codex
+skill: java-spring
+version: 1.0.0
+types:
+- behavior
+results:
+- id: controller
+  pass: false
+  checks: []
+  notes: |
+    error: codex exited 1: etadata; this can degrade performance and cause issues.
+    ERROR: {"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."}}
+    ERROR: {"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."}}

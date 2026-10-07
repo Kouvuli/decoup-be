@@ -1,0 +1,103 @@
+schema: ai-skill-os/manifest/v1
+project:
+  name: decoup-be
+mode: portable
+adapters:
+- agents
+skills:
+- name: acceptance-criteria
+  reason: core skill (always on)
+- name: api
+  reason: detected framework:spring-boot (pom.xml)
+- name: architecture
+  reason: core skill (always on)
+- name: architecture-diff
+  reason: core skill (always on)
+- name: brainstorm
+  reason: core skill (always on)
+- name: ci-cd
+  reason: detected ci:github-actions (.github/workflows/ci.yml)
+- name: code-review
+  reason: core skill (always on)
+- name: debugging
+  reason: core skill (always on)
+- name: delivery
+  reason: core skill (always on)
+- name: documentation
+  reason: core skill (always on)
+- name: domain-modeling
+  reason: core skill (always on)
+- name: implementation
+  reason: core skill (always on)
+- name: java-spring
+  reason: detected framework:spring-boot (pom.xml), framework:spring (pom.xml)
+- name: knowledge-first
+  reason: core skill (always on)
+- name: knowledge-update
+  reason: core skill (always on)
+- name: performance
+  reason: core skill (always on)
+- name: planning
+  reason: core skill (always on)
+- name: refactoring
+  reason: requested
+- name: requirements
+  reason: core skill (always on)
+- name: research
+  reason: requested
+- name: resolving-merge-conflicts
+  reason: requested
+- name: retrospective
+  reason: core skill (always on)
+- name: search-first
+  reason: core skill (always on)
+- name: security
+  reason: core skill (always on)
+- name: simplicity-guard
+  reason: core skill (always on)
+- name: skill-creator
+  reason: requested
+- name: subagent-development
+  reason: core skill (always on)
+- name: tdd
+  reason: core skill (always on)
+- name: testing
+  reason: core skill (always on)
+- name: triage
+  reason: requested
+- name: verification
+  reason: core skill (always on)
+- name: wayfinder
+  reason: requested
+- name: wizard
+  reason: requested
+excluded: []
+hooks:
+- config-protection
+- dangerous-commands
+- dependency-lock
+- project-checks
+- secret-scan
+- sensitive-files
+commands:
+  test:
+    run: ./mvnw -B verify
+    evidence: '.github/workflows/ci.yml:38 (CI runs verify: compile, Modulith module checks, tests)'
+requirements:
+  paths:
+  - ../decoup-specs/specs/backend
+  - ../decoup-specs/specs/shared
+  - ../decoup-specs/epics
+checks:
+  'on':
+  - pre-delivery
+  timeout: 900
+policy:
+  install_trust:
+  - trusted
+  deny_capabilities: []
+  auto_update: false
+agents:
+- explorer
+- knowledge-curator
+- reviewer

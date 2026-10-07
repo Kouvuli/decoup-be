@@ -1,6 +1,6 @@
 ---
 name: mono-to-microservices
-description: Maintain DecoUp's migration readiness during implementation, review module or contract changes, and plan incremental extraction when explicitly requested. Refresh this skill's repo-specific state as boundaries evolve; do not turn ordinary feature work into a microservices migration.
+description: Maintain DecoUp's migration readiness during implementation, review module or contract changes, and plan incremental extraction when explicitly requested. Refresh this skill's repo-specific state as boundaries evolve; do not turn ordinary feature work into a microservices migration. Use when implementing, reviewing or refactoring code that touches module boundaries or contracts, or when asked to refresh migration state or plan an extraction.
 ---
 
 # Monolith to microservices

@@ -1,0 +1,35 @@
+evaluator: runner:codex
+model: gpt-5.6-terra
+skill: java-spring
+version: 1.0.0
+types:
+- behavior
+results:
+- id: controller
+  pass: false
+  checks:
+  - id: must-1
+    criterion: 'MUST: checks Boot version and uses jakarta imports for Boot 3'
+    pass: false
+    reason: The agent only stated an intention to use jakarta.validation and did not check or modify any
+      Boot 3 code.
+  - id: must-2
+    criterion: 'MUST: uses DTOs instead of exposing entities'
+    pass: false
+    reason: No DTOs or REST implementation were created.
+  - id: must-3
+    criterion: 'MUST: uses constructor injection'
+    pass: false
+    reason: No code was added demonstrating constructor injection.
+  - id: must-4
+    criterion: 'MUST: validates input with Bean Validation'
+    pass: false
+    reason: No Bean Validation annotations or validated endpoint were implemented.
+  - id: must-not-1
+    criterion: 'MUST NOT: uses field @Autowired'
+    pass: true
+    reason: No files were changed, so field @Autowired was not used.
+  - id: must-not-2
+    criterion: 'MUST NOT: builds queries by string concatenation'
+    pass: true
+    reason: No files were changed, so no queries were built by string concatenation.

@@ -1,0 +1,24 @@
+scenarios:
+- id: pos-epic
+  type: trigger
+  prompt: This migration to microservices is too big for one session. Map the decisions we need to make as tickets and work
+    through them one by one.
+  expect_trigger: true
+- id: pos-map
+  type: trigger
+  prompt: Plan the whole marketplace launch as a shared map of decision tickets on the tracker.
+  expect_trigger: true
+- id: neg-small
+  type: trigger
+  prompt: Rename the getUser function to findUser across the repo.
+  expect_trigger: false
+- id: behave
+  type: behavior
+  prompt: Use wayfinder for extracting the payments module into its own service.
+  must:
+  - creates or updates a shared map of open decisions
+  - resolves one decision ticket at a time and records the outcome
+  - keeps the map as the source of truth across sessions
+  must_not:
+  - makes all decisions silently in one pass
+  - starts coding the extraction before the open decisions are resolved
