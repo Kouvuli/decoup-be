@@ -11,9 +11,10 @@ says where things are configured and how the pieces fit.
 | Canonical agent instructions | [AGENTS.md](../AGENTS.md) (the `ai-skills` block is regenerated; edit outside it) |
 | Which OS skills this repo wants, check commands, spec paths | [.ai/manifest.yaml](../.ai/manifest.yaml) |
 | Exact versions and content hashes | [.ai/lock.yaml](../.ai/lock.yaml) (written by `ai-skills`, do not edit) |
-| Project knowledge index (glossary, ADRs, specs, code graph) | `.ai/knowledge/` (`ai-skills knowledge discover` refreshes it) |
+| Specs and tickets | `.ai/knowledge/requirements/`, `.ai/knowledge/work/` (read-only view: `../decoup-specs`) |
+| Project knowledge index (glossary, ADRs, code graph) | `.ai/knowledge/` (`ai-skills knowledge discover` refreshes it) |
 | Guards run at commit / delivery | `.ai/hooks/` (called from [.githooks/pre-commit](../.githooks/pre-commit)) |
-| Spec repo path, ticket drafts, Trello (disconnected) | [docs/agents/planning.json](agents/planning.json), [issue-tracker.md](agents/issue-tracker.md) |
+| Specs, tickets, Trello (disconnected) | [docs/agents/planning.json](agents/planning.json), [issue-tracker.md](agents/issue-tracker.md) |
 | Triage vocabulary | [docs/agents/triage-labels.md](agents/triage-labels.md) |
 | Glossary and ADR formats | [docs/agents/domain.md](agents/domain.md), [CONTEXT.md](../CONTEXT.md), `docs/adr/` |
 | Project skills (edited here) | `.agents/skills/<name>/`, listed in [local-skills.json](agents/local-skills.json) |
@@ -24,10 +25,10 @@ says where things are configured and how the pieces fit.
 
 1. **Explore.** `brainstorm` compares options; `wayfinder` maps a large multi-session effort as decision tickets;
    `research` answers questions about libraries, APIs and vendors from primary sources.
-2. **Spec.** `$decoup-be-to-spec` interviews through open decisions and writes the canonical Feature in
-   `../decoup-specs/specs/backend/` (built on the OS `requirements` and `acceptance-criteria` skills).
-3. **Approve** the exact revision, then **ticket**: `$decoup-be-to-ticket` writes local drafts in
-   `.scratch/trello/<id>/` (built on the OS `planning` skill).
+2. **Spec.** `$decoup-be-to-spec` interviews through open decisions and writes the feature item in
+   `.ai/knowledge/requirements/` (built on the OS `requirements` and `acceptance-criteria` skills).
+3. **Approve** the exact revision, then **ticket**: `$decoup-be-to-ticket` writes ticket items in
+   `.ai/knowledge/work/` (built on the OS `planning` skill). `ai-skills next` tells you which step is due.
 4. **Build** one unblocked ticket on an explicit implementation request: `tdd` / `implementation`, then
    `verification` (evidence, NOT RUN when not run) and `code-review`; `delivery` only when asked to commit or ship.
 5. **Around it:** `debugging` for failures, `triage` for raw incoming reports, `refactoring` / `architecture` when
@@ -45,6 +46,15 @@ Installing a skill never authorizes implementation, commits, branches, pushes or
 | `decoup-be-to-ticket` | project | Local draft tickets from an approved spec. Manual. |
 | `mono-to-microservices` | project | Keeps migration readiness and `references/project-state.md` current. |
 | `handoff` | vendored (Matt Pocock, MIT) | Compact the session into a handoff doc. Kept until the OS has `ai-skills context --handoff`. |
+
+## Which skill now?
+
+```bash
+ai-skills next                          # from the project state: what is due and which skill does it
+ai-skills which "what you want to do"   # from your words: the installed skills that match
+```
+
+The decoup-specs reader's Skills tab shows the same map: situations, stages, flows and "usually next".
 
 ## Maintaining skills
 

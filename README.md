@@ -1,6 +1,6 @@
 # DecoUp Backend
 
-Scaffolding only for a decor marketplace and decor/PC-assembly service bookings. One Spring Boot modular monolith now, with explicit seams for possible future extraction. Web/landing belongs in decoup-web; mobile planning belongs in decoup-mb. Canonical specifications live in decoup-specs.
+Scaffolding only for a decor marketplace and decor/PC-assembly service bookings. One Spring Boot modular monolith now, with explicit seams for possible future extraction. Web/landing belongs in decoup-web; mobile planning belongs in decoup-mb. Specifications live in each repo's `.ai/knowledge/requirements/`; decoup-specs renders them.
 
 ## Layout
 
@@ -42,7 +42,7 @@ Settings: [planning.json](docs/agents/planning.json), [issue-tracker.md](docs/ag
 
 ### Project-owned planning
 
-Use `$decoup-be-to-spec` for canonical specs in `../decoup-specs/specs/backend/`, then `$decoup-be-to-ticket` for reviewed drafts and later Trello publication. Configure the sibling path and future verified board/list IDs in [planning.json](docs/agents/planning.json). See [the planning setup](docs/agents/project-planning.md) and [complete skill guide](docs/AGENT_SKILLS_GUIDE.md). Originals stay untouched; customize only namespaced project-owned skills.
+Use `$decoup-be-to-spec` for feature specs (items in `.ai/knowledge/requirements/`), then `$decoup-be-to-ticket` for tickets (`.ai/knowledge/work/`). Planning settings: [planning.json](docs/agents/planning.json). See [the planning setup](docs/agents/project-planning.md) and [complete skill guide](docs/AGENT_SKILLS_GUIDE.md). Customize project skills here; AI Skill OS skills change only through `ai-skills update`.
 
 ## Contributing
 

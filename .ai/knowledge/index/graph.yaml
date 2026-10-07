@@ -1,14 +1,521 @@
 schema: ai-skill-os/knowledge-graph/v1
 generated_by: ai-skills knowledge discover
-updated_at: '2026-10-07T15:10:29+00:00'
+updated_at: '2026-10-07T16:51:00+00:00'
 note: Index for retrieval only. Source files are the truth; follow the evidence.
 sources:
+  .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md: 675a98108c122977c1179819f2a9cb0a5c4fbafea6b34d33f9cb671292721098
+  .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md: f6b39d3378d7a3a8cace0ab95ca52aaf5506f2e483b35e02565eb8252dbc97fa
+  .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md: 6466e8d5fb632cf6e72027a7b24848c5a611b299563fe4063abcdb96b85c0337
+  .ai/knowledge/requirements/DU-SH-account-capabilities.md: ed5972b9c3c74727f01cf8325332ee3ef29f74f6252dd4618e23f4f134568101
+  .ai/knowledge/requirements/DU-SH-brand-visual-language.md: f61aa9c6b763475d1faed13de3620370b2bff71223af2e3325acbf1ce45e373e
+  .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md: 5079f562bd176cef494a6d74cc1d8ae8ecf1a650d6427083e8bc5b8cda10a11d
+  .ai/knowledge/requirements/DU-SH-service-booking-contract.md: 18d8ab69aa278f988005cc232513b78b0ec4f5b0ae51623d3c983bed7a2d7700
   .github/workflows/ci.yml: e4ab0cfb62873da6a68efc2c94807c828c5e395e2741d7ce3863e9017ae0c273
   pom.xml: 766032cbf282f765da0596abffe231ba87ceb02d8f95f9f2e839e651cddad086
 nodes:
+- id: criterion:DU-BE-marketplace-order-lifecycle/AC-01
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  text: Listing, inventory, Price Offer, moderation, marketplace Review, and Seller rating writes remain
+    inside Marketplace ownership.
+- id: criterion:DU-BE-marketplace-order-lifecycle/AC-02
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  text: Conflicting, expired, duplicate, stale, and unauthorized Price Offer actions return explicit outcomes.
+- id: criterion:DU-BE-marketplace-order-lifecycle/AC-03
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  text: Cart does not reserve stock; duplicate-safe Order placement atomically claims all current inventory
+    or creates no Order.
+- id: criterion:DU-BE-marketplace-order-lifecycle/AC-04
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  text: Order creation rejects mixed Sellers and preserves authoritative Listing/Price Offer, condition,
+    money, and fulfillment snapshots.
+- id: criterion:DU-BE-marketplace-order-lifecycle/AC-05
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  text: Order does not write Payment, Shipment, Identity, Media, or Marketplace-owned data.
+- id: criterion:DU-BE-marketplace-order-lifecycle/AC-06
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  text: Cancellation, return, refund, dispute, and evidence outcomes conform to the shared regional policy.
+- id: criterion:DU-BE-marketplace-order-lifecycle/AC-07
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  text: Marketplace receives durable completion facts and owns resulting Review eligibility/content.
+- id: criterion:DU-BE-marketplace-order-lifecycle/AC-08
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  text: Crash-sensitive events are durable, idempotent, observable, retryable, and reconcilable.
+- id: criterion:DU-BE-marketplace-order-lifecycle/AC-09
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  text: Required dependencies are API-only and acyclic; Notification/Search are not synchronous placement
+    dependencies.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-01
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: Services accepts only fixed package, assumption-based range, or quote-required Offerings and preserves
+    the published scope/pricing basis.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-02
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: Request creation preserves one selected Provider, all qualified fields, verified Customer contact,
+    and request-time Offering snapshot.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-03
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: Duplicate-safe acceptance atomically consumes one allowance and authorizes contact disclosure
+    only to matched participants.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-04
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: Invalid, spam, or duplicate Requests restore allowance exactly once.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-05
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: Lead outcome and pricing-complaint paths do not create service payment protection or Booking state.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-06
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: A new Provider receives 90 days of Pro, expiry reminders, and automatic Free downgrade unless
+    an explicit Pro purchase succeeds.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-07
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: Services owns Review eligibility/content and Provider reputation; marketplace Reviews remain separate.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-08
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: Evidence references preserve actor, time, snapshot, and access scope while Media and Chat retain
+    their owned data.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-09
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: Crash-sensitive events are durable, idempotent, observable, retryable, and reconcilable.
+- id: criterion:DU-BE-service-booking-lifecycle/AC-10
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  text: Required dependencies are API-only and acyclic before implementation approval.
+- id: criterion:DU-SH-account-capabilities/AC-01
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  text: Public browsing does not require an account, while registration and transactional actions enforce
+    the launch age requirement.
+- id: criterion:DU-SH-account-capabilities/AC-02
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  text: A User signs in with phone OTP and can recover through a verified email without passwords or social
+    login.
+- id: criterion:DU-SH-account-capabilities/AC-03
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  text: Seller activation requires verified phone/email and applicable identity or business evidence independently
+    from Service Provider activation.
+- id: criterion:DU-SH-account-capabilities/AC-04
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  text: Service Provider activation requires verified phone/email and applicable identity, business, or
+    licence evidence independently from Seller activation.
+- id: criterion:DU-SH-account-capabilities/AC-05
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  text: Seller and Service Provider public verification and reputation remain distinguishable when one
+    User owns both.
+- id: criterion:DU-SH-account-capabilities/AC-06
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  text: Public summaries omit private contact, exact address, tax, and identity-document data.
+- id: criterion:DU-SH-account-capabilities/AC-07
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  text: Enforcement identifies whether one profile or the whole account is suspended and permits an evidence-backed
+    appeal.
+- id: criterion:DU-SH-account-capabilities/AC-08
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  text: Launch contracts do not require guardian, organization-member, or employee-account behavior.
+- id: criterion:DU-SH-brand-visual-language/AC-01
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+  text: The draft identifies each color role and both appearance values, including yellow highlights that
+    never replace red actions or convey meaning by color alone.
+- id: criterion:DU-SH-brand-visual-language/AC-02
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+  text: On the mobile scaffold, role colors update with appearance; normal text has at least `4.5:1` contrast,
+    large text and meaningful graphical controls at least `3:1`, and highlighted text remains legible
+- id: criterion:DU-SH-brand-visual-language/AC-03
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+  text: Platform serif headings and system sans body text render Vietnamese diacritics without clipping
+    on Android and iOS at default and enlarged text sizes.
+- id: criterion:DU-SH-brand-visual-language/AC-04
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+  text: The theme is exported only through `src/shared/ui/index.ts`; no font, logo, product screen, navigation
+    system, or runtime package is added for this Feature.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-01
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: Contracts distinguish item condition from single-item versus stocked inventory.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-02
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: Price Offer is available only for an eligible Listing and never means auction bidding.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-03
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: Cart does not reserve stock; `Place Order` atomically claims current inventory and returns an
+    explicit unavailable result to a losing Buyer.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-04
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: Every launch Order belongs to one Seller, preserves its agreed item/price basis, and records explicit
+    VND currency.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-05
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: Payment and COD options expose only region-, carrier-, participant-, category-, and value-eligible
+    methods.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-06
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: Cancellation is available before carrier handover; later problems follow an explicit return/dispute
+    path.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-07
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: Buyers and Sellers can submit scoped evidence and receive one authorized dispute outcome.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-08
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: Prohibited or misleading Listings can be reported, moderated, removed, and appealed.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-09
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: One eligible delivered Order item permits one Review within 30 days, one Buyer edit, and one public
+    Seller response.
+- id: criterion:DU-SH-marketplace-transaction-contract/AC-10
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  text: Removed Reviews no longer affect marketplace ratings and service reputation remains separate.
+- id: criterion:DU-SH-service-booking-contract/AC-01
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: Every Offering uses fixed package, assumption-based range, or quote-required pricing with required
+    scope/assumptions.
+- id: criterion:DU-SH-service-booking-contract/AC-02
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: A qualified Request contains category, location, scope, timing, budget range, optional images,
+    one selected Provider, and a pricing snapshot.
+- id: criterion:DU-SH-service-booking-contract/AC-03
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: A Provider sees redacted details before duplicate-safe acceptance consumes one eligible plan allowance
+    and authorizes contact exchange.
+- id: criterion:DU-SH-service-booking-contract/AC-04
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: Invalid, spam, or duplicate requests restore consumed allowance without double credit.
+- id: criterion:DU-SH-service-booking-contract/AC-05
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: Lead outcomes use only the approved states and do not create a Booking or payment-protection claim.
+- id: criterion:DU-SH-service-booking-contract/AC-06
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: New Providers receive three months of Pro without automatic billing, receive expiry notice, and
+    downgrade to Free unless they explicitly purchase Pro.
+- id: criterion:DU-SH-service-booking-contract/AC-07
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: Organic ranking ignores paid status; any Pro sponsored placement is clearly labelled.
+- id: criterion:DU-SH-service-booking-contract/AC-08
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: Pricing complaints compare against the immutable Offering snapshot and allow evidence from both
+    parties before progressive enforcement.
+- id: criterion:DU-SH-service-booking-contract/AC-09
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: One eligible completed Lead permits one Review within 30 days, one seven-day Customer edit, and
+    one seven-day editable Provider response.
+- id: criterion:DU-SH-service-booking-contract/AC-10
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: Service Reviews are labelled as verified leads, not verified transactions, and removed Reviews
+    no longer affect Provider ratings.
+- id: criterion:DU-SH-service-booking-contract/AC-11
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: Only an activated Provider with an active Offering and valid before/after photos can publish a
+    room idea; no video is required or accepted at launch.
+- id: criterion:DU-SH-service-booking-contract/AC-12
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: An idea shows its Provider and linked Offering separately from any linked Seller Listings, preserving
+    each Seller's attribution and live Listing state.
+- id: criterion:DU-SH-service-booking-contract/AC-13
+  kind: criterion
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  text: A Request from an idea still captures the selected Offering's pricing snapshot and follows the
+    qualified lead lifecycle; a linked Listing uses the marketplace purchase path.
+- id: epic:DU-EP-hcmc-marketplace-services-launch
+  kind: epic
+  evidence:
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+  title: DecoUp marketplace and services launch
+  lifecycle: approved
+- id: feature:DU-BE-marketplace-order-lifecycle
+  kind: feature
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  title: Marketplace Order lifecycle
+  lifecycle: approved
+  owner: decoup-be
+  reference: false
+- id: feature:DU-BE-service-booking-lifecycle
+  kind: feature
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  title: Service lead lifecycle
+  lifecycle: approved
+  owner: decoup-be
+  reference: false
+- id: feature:DU-FE-marketplace-launch
+  kind: feature
+  evidence: []
+- id: feature:DU-FE-service-booking-launch
+  kind: feature
+  evidence: []
+- id: feature:DU-MB-marketplace-launch
+  kind: feature
+  evidence: []
+- id: feature:DU-MB-service-booking-launch
+  kind: feature
+  evidence: []
+- id: feature:DU-SH-account-capabilities
+  kind: feature
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  title: Shared account capabilities
+  lifecycle: approved
+  owner: decoup-be
+  reference: false
+- id: feature:DU-SH-brand-visual-language
+  kind: feature
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+  title: DecoUp visual language
+  lifecycle: approved
+  owner: decoup-web
+  reference: true
+- id: feature:DU-SH-marketplace-transaction-contract
+  kind: feature
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  title: Marketplace transaction contract
+  lifecycle: approved
+  owner: decoup-be
+  reference: false
+- id: feature:DU-SH-service-booking-contract
+  kind: feature
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  title: Service lead contract
+  lifecycle: draft
+  owner: decoup-be
+  reference: false
 - id: project
   kind: project
   evidence: []
+- id: story:DU-BE-marketplace-order-lifecycle/US-01
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  title: Publish an eligible Listing
+- id: story:DU-BE-marketplace-order-lifecycle/US-02
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  title: Negotiate safely
+- id: story:DU-BE-marketplace-order-lifecycle/US-03
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  title: Claim inventory for one-Seller Orders
+- id: story:DU-BE-marketplace-order-lifecycle/US-04
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  title: Resolve and review an Order
+- id: story:DU-BE-service-booking-lifecycle/US-01
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  title: Publish a truthful Service Offering
+- id: story:DU-BE-service-booking-lifecycle/US-02
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  title: Submit and accept a qualified lead
+- id: story:DU-BE-service-booking-lifecycle/US-03
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  title: Record outcomes and pricing complaints
+- id: story:DU-BE-service-booking-lifecycle/US-04
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  title: Manage plans and Reviews
+- id: story:DU-SH-account-capabilities/US-01
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  title: Participate with one account
+- id: story:DU-SH-account-capabilities/US-02
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  title: Activate selling
+- id: story:DU-SH-account-capabilities/US-03
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  title: Activate service provision
+- id: story:DU-SH-account-capabilities/US-04
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+  title: Understand public trust signals
+- id: story:DU-SH-brand-visual-language/US-01
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+  title: Recognize actions and highlights
+- id: story:DU-SH-brand-visual-language/US-02
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+  title: Read content comfortably
+- id: story:DU-SH-marketplace-transaction-contract/US-01
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  title: Understand an available Listing
+- id: story:DU-SH-marketplace-transaction-contract/US-02
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  title: Negotiate when allowed
+- id: story:DU-SH-marketplace-transaction-contract/US-03
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  title: Form one-Seller Orders
+- id: story:DU-SH-marketplace-transaction-contract/US-04
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  title: Resolve transaction problems fairly
+- id: story:DU-SH-marketplace-transaction-contract/US-05
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+  title: Review a completed purchase
+- id: story:DU-SH-service-booking-contract/US-01
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  title: Compare truthful Service Offerings
+- id: story:DU-SH-service-booking-contract/US-02
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  title: Submit a qualified Service Request
+- id: story:DU-SH-service-booking-contract/US-03
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  title: Accept a useful lead
+- id: story:DU-SH-service-booking-contract/US-04
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  title: Record the lead outcome
+- id: story:DU-SH-service-booking-contract/US-05
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  title: Review DecoUp-originated work
+- id: story:DU-SH-service-booking-contract/US-06
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  title: Share a room idea
+- id: story:DU-SH-service-booking-contract/US-07
+  kind: story
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+  title: Act on a room idea
 - id: tech:build:maven
   kind: technology
   evidence:
@@ -30,6 +537,665 @@ nodes:
   evidence:
   - pom.xml
 edges:
+- from: criterion:DU-BE-marketplace-order-lifecycle/AC-01
+  rel: belongs_to
+  to: story:DU-BE-marketplace-order-lifecycle/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: criterion:DU-BE-marketplace-order-lifecycle/AC-02
+  rel: belongs_to
+  to: story:DU-BE-marketplace-order-lifecycle/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: criterion:DU-BE-marketplace-order-lifecycle/AC-03
+  rel: belongs_to
+  to: story:DU-BE-marketplace-order-lifecycle/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: criterion:DU-BE-marketplace-order-lifecycle/AC-04
+  rel: belongs_to
+  to: story:DU-BE-marketplace-order-lifecycle/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: criterion:DU-BE-marketplace-order-lifecycle/AC-05
+  rel: belongs_to
+  to: story:DU-BE-marketplace-order-lifecycle/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: criterion:DU-BE-marketplace-order-lifecycle/AC-06
+  rel: belongs_to
+  to: story:DU-BE-marketplace-order-lifecycle/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: criterion:DU-BE-marketplace-order-lifecycle/AC-07
+  rel: belongs_to
+  to: story:DU-BE-marketplace-order-lifecycle/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: criterion:DU-BE-marketplace-order-lifecycle/AC-08
+  rel: belongs_to
+  to: story:DU-BE-marketplace-order-lifecycle/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: criterion:DU-BE-marketplace-order-lifecycle/AC-09
+  rel: belongs_to
+  to: story:DU-BE-marketplace-order-lifecycle/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-01
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-02
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-03
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-04
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-05
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-06
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-07
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-08
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-09
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-BE-service-booking-lifecycle/AC-10
+  rel: belongs_to
+  to: story:DU-BE-service-booking-lifecycle/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: criterion:DU-SH-account-capabilities/AC-01
+  rel: belongs_to
+  to: story:DU-SH-account-capabilities/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: criterion:DU-SH-account-capabilities/AC-02
+  rel: belongs_to
+  to: story:DU-SH-account-capabilities/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: criterion:DU-SH-account-capabilities/AC-03
+  rel: belongs_to
+  to: story:DU-SH-account-capabilities/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: criterion:DU-SH-account-capabilities/AC-04
+  rel: belongs_to
+  to: story:DU-SH-account-capabilities/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: criterion:DU-SH-account-capabilities/AC-05
+  rel: belongs_to
+  to: story:DU-SH-account-capabilities/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: criterion:DU-SH-account-capabilities/AC-06
+  rel: belongs_to
+  to: story:DU-SH-account-capabilities/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: criterion:DU-SH-account-capabilities/AC-07
+  rel: belongs_to
+  to: story:DU-SH-account-capabilities/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: criterion:DU-SH-account-capabilities/AC-08
+  rel: belongs_to
+  to: story:DU-SH-account-capabilities/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: criterion:DU-SH-brand-visual-language/AC-01
+  rel: belongs_to
+  to: story:DU-SH-brand-visual-language/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+- from: criterion:DU-SH-brand-visual-language/AC-02
+  rel: belongs_to
+  to: story:DU-SH-brand-visual-language/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+- from: criterion:DU-SH-brand-visual-language/AC-03
+  rel: belongs_to
+  to: story:DU-SH-brand-visual-language/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+- from: criterion:DU-SH-brand-visual-language/AC-04
+  rel: belongs_to
+  to: story:DU-SH-brand-visual-language/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-01
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-02
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-03
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-04
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-05
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-06
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-07
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-08
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-09
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-05
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-marketplace-transaction-contract/AC-10
+  rel: belongs_to
+  to: story:DU-SH-marketplace-transaction-contract/US-05
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-01
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-02
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-03
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-04
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-05
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-06
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-07
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-08
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-09
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-05
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-10
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-05
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-11
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-06
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-12
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-07
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: criterion:DU-SH-service-booking-contract/AC-13
+  rel: belongs_to
+  to: story:DU-SH-service-booking-contract/US-07
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-BE-marketplace-order-lifecycle
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-BE-service-booking-lifecycle
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-FE-marketplace-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-FE-service-booking-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-MB-marketplace-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-MB-service-booking-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-SH-account-capabilities
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-SH-brand-visual-language
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-SH-marketplace-transaction-contract
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: epic:DU-EP-hcmc-marketplace-services-launch
+  rel: contains
+  to: feature:DU-SH-service-booking-contract
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-BE-marketplace-order-lifecycle
+  rel: has_story
+  to: story:DU-BE-marketplace-order-lifecycle/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: feature:DU-BE-marketplace-order-lifecycle
+  rel: has_story
+  to: story:DU-BE-marketplace-order-lifecycle/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: feature:DU-BE-marketplace-order-lifecycle
+  rel: has_story
+  to: story:DU-BE-marketplace-order-lifecycle/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: feature:DU-BE-marketplace-order-lifecycle
+  rel: has_story
+  to: story:DU-BE-marketplace-order-lifecycle/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: feature:DU-BE-marketplace-order-lifecycle
+  rel: relates_to
+  to: feature:DU-FE-marketplace-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: feature:DU-BE-marketplace-order-lifecycle
+  rel: relates_to
+  to: feature:DU-MB-marketplace-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: feature:DU-BE-marketplace-order-lifecycle
+  rel: relates_to
+  to: feature:DU-SH-account-capabilities
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: feature:DU-BE-marketplace-order-lifecycle
+  rel: relates_to
+  to: feature:DU-SH-marketplace-transaction-contract
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
+- from: feature:DU-BE-service-booking-lifecycle
+  rel: has_story
+  to: story:DU-BE-service-booking-lifecycle/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: feature:DU-BE-service-booking-lifecycle
+  rel: has_story
+  to: story:DU-BE-service-booking-lifecycle/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: feature:DU-BE-service-booking-lifecycle
+  rel: has_story
+  to: story:DU-BE-service-booking-lifecycle/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: feature:DU-BE-service-booking-lifecycle
+  rel: has_story
+  to: story:DU-BE-service-booking-lifecycle/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: feature:DU-BE-service-booking-lifecycle
+  rel: relates_to
+  to: feature:DU-FE-service-booking-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: feature:DU-BE-service-booking-lifecycle
+  rel: relates_to
+  to: feature:DU-MB-service-booking-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: feature:DU-BE-service-booking-lifecycle
+  rel: relates_to
+  to: feature:DU-SH-account-capabilities
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: feature:DU-BE-service-booking-lifecycle
+  rel: relates_to
+  to: feature:DU-SH-service-booking-contract
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
+- from: feature:DU-SH-account-capabilities
+  rel: has_story
+  to: story:DU-SH-account-capabilities/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: feature:DU-SH-account-capabilities
+  rel: has_story
+  to: story:DU-SH-account-capabilities/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: feature:DU-SH-account-capabilities
+  rel: has_story
+  to: story:DU-SH-account-capabilities/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: feature:DU-SH-account-capabilities
+  rel: has_story
+  to: story:DU-SH-account-capabilities/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: feature:DU-SH-account-capabilities
+  rel: relates_to
+  to: feature:DU-SH-marketplace-transaction-contract
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: feature:DU-SH-account-capabilities
+  rel: relates_to
+  to: feature:DU-SH-service-booking-contract
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-account-capabilities.md
+- from: feature:DU-SH-brand-visual-language
+  rel: has_story
+  to: story:DU-SH-brand-visual-language/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+- from: feature:DU-SH-brand-visual-language
+  rel: has_story
+  to: story:DU-SH-brand-visual-language/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-brand-visual-language.md
+- from: feature:DU-SH-marketplace-transaction-contract
+  rel: has_story
+  to: story:DU-SH-marketplace-transaction-contract/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: feature:DU-SH-marketplace-transaction-contract
+  rel: has_story
+  to: story:DU-SH-marketplace-transaction-contract/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: feature:DU-SH-marketplace-transaction-contract
+  rel: has_story
+  to: story:DU-SH-marketplace-transaction-contract/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: feature:DU-SH-marketplace-transaction-contract
+  rel: has_story
+  to: story:DU-SH-marketplace-transaction-contract/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: feature:DU-SH-marketplace-transaction-contract
+  rel: has_story
+  to: story:DU-SH-marketplace-transaction-contract/US-05
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: feature:DU-SH-marketplace-transaction-contract
+  rel: relates_to
+  to: feature:DU-BE-marketplace-order-lifecycle
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: feature:DU-SH-marketplace-transaction-contract
+  rel: relates_to
+  to: feature:DU-FE-marketplace-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: feature:DU-SH-marketplace-transaction-contract
+  rel: relates_to
+  to: feature:DU-MB-marketplace-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: feature:DU-SH-marketplace-transaction-contract
+  rel: relates_to
+  to: feature:DU-SH-account-capabilities
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-marketplace-transaction-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: has_story
+  to: story:DU-SH-service-booking-contract/US-01
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: has_story
+  to: story:DU-SH-service-booking-contract/US-02
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: has_story
+  to: story:DU-SH-service-booking-contract/US-03
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: has_story
+  to: story:DU-SH-service-booking-contract/US-04
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: has_story
+  to: story:DU-SH-service-booking-contract/US-05
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: has_story
+  to: story:DU-SH-service-booking-contract/US-06
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: has_story
+  to: story:DU-SH-service-booking-contract/US-07
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: relates_to
+  to: feature:DU-BE-service-booking-lifecycle
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: relates_to
+  to: feature:DU-FE-service-booking-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: relates_to
+  to: feature:DU-MB-service-booking-launch
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: relates_to
+  to: feature:DU-SH-account-capabilities
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
+- from: feature:DU-SH-service-booking-contract
+  rel: relates_to
+  to: feature:DU-SH-marketplace-transaction-contract
+  status: CONFIRMED
+  evidence:
+  - .ai/knowledge/requirements/DU-SH-service-booking-contract.md
 - from: project
   rel: uses
   to: tech:build:maven

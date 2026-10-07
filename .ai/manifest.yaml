@@ -84,10 +84,36 @@ commands:
     run: ./mvnw -B verify
     evidence: '.github/workflows/ci.yml:38 (CI runs verify: compile, Modulith module checks, tests)'
 requirements:
-  paths:
-  - ../decoup-specs/specs/backend
-  - ../decoup-specs/specs/shared
-  - ../decoup-specs/epics
+  id_prefixes:
+  - DU-BE
+  - DU-SH
+  - DU-EP
+  required_sections:
+    feature:
+    - Problem
+    - Scope
+    - User Stories
+    - Decisions and Contracts
+    - High-Level Design
+    - Low-Level Design
+    - Acceptance Criteria
+    - - Verification
+      - Testing
+    - Dependencies
+    - Out of Scope
+    - Open Questions
+    - Revision History
+    epic:
+    - Outcome
+    - Scope
+    - Features
+    - Success Measures
+    - Out of Scope
+    - Open Questions
+    - Revision History
+  skills:
+    spec: decoup-be-to-spec
+    ticket: decoup-be-to-ticket
 checks:
   'on':
   - pre-delivery

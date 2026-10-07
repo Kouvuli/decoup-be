@@ -1,0 +1,250 @@
+schema: ai-skill-os/skill-map/v1
+generated_by: ai-skills (registry/skill-map.yaml + .ai/skill-map.yaml)
+stages:
+- id: orient
+  title: 1 · Orient
+  summary: Find what already exists before deciding anything.
+  skills:
+  - knowledge-first
+  - search-first
+  - research
+  - triage
+  - handoff
+- id: shape
+  title: 2 · Shape
+  summary: Turn an idea into an approved spec (requirements items in .ai/knowledge/requirements).
+  skills:
+  - brainstorm
+  - wayfinder
+  - requirements
+  - acceptance-criteria
+  - domain-modeling
+  - architecture
+  - api
+  - simplicity-guard
+  - decoup-be-to-spec
+- id: plan
+  title: 3 · Plan
+  summary: An approved spec into small tickets (.ai/knowledge/work).
+  skills:
+  - planning
+  - subagent-development
+  - decoup-be-to-ticket
+- id: build
+  title: 4 · Build
+  summary: One ticket at a time, test-first.
+  skills:
+  - tdd
+  - implementation
+  - testing
+  - debugging
+  - refactoring
+  - performance
+  - security
+  - java-spring
+  - ci-cd
+  - wizard
+- id: check
+  title: 5 · Check
+  summary: Prove it is done before saying so.
+  skills:
+  - verification
+  - code-review
+  - architecture-diff
+- id: ship
+  title: 6 · Ship & learn
+  summary: Deliver, keep docs and knowledge true, learn from rework.
+  skills:
+  - delivery
+  - resolving-merge-conflicts
+  - documentation
+  - knowledge-update
+  - retrospective
+  - skill-creator
+  - mono-to-microservices
+situations:
+- need: I have a rough idea and don't know the best approach
+  skills:
+  - brainstorm
+  after: decoup-be-to-spec once a direction is agreed
+- need: The effort is too big for one session (an epic, a migration)
+  skills:
+  - wayfinder
+  after: resolve decision tickets one by one, then decoup-be-to-spec per feature
+- need: Write or change a feature spec
+  skills:
+  - decoup-be-to-spec
+  after: approve the exact revision, then decoup-be-to-ticket
+- need: A spec is approved; break it into work
+  skills:
+  - decoup-be-to-ticket
+  after: pick one ready ticket and build it with tdd
+- need: Build a ready ticket
+  skills:
+  - tdd
+  - implementation
+  after: verification, then code-review
+- need: Something is broken, failing or flaky
+  skills:
+  - debugging
+  after: tdd for the regression test, then verification
+- need: It works but it is slow
+  skills:
+  - performance
+  after: verification with before/after numbers
+- need: The code is hard to change
+  skills:
+  - refactoring
+  - architecture
+  after: code-review; check mono-to-microservices if boundaries moved
+- need: A term or business rule is unclear
+  skills:
+  - domain-modeling
+  after: record the term; propose an ADR only for a real trade-off
+- need: Which library / API / vendor behaves how?
+  skills:
+  - research
+  after: brainstorm or requirements with the findings
+- need: Is it really done?
+  skills:
+  - verification
+  after: code-review
+- need: Review a diff or PR
+  skills:
+  - code-review
+  - security
+  after: delivery when you ask to commit or open a PR
+- need: Commit, open a PR, write release notes (only when you ask)
+  skills:
+  - delivery
+  after: knowledge-update
+- need: Merge or rebase conflict
+  skills:
+  - resolving-merge-conflicts
+  after: verification
+- need: A raw bug report or issue came in
+  skills:
+  - triage
+  after: debugging or decoup-be-to-spec
+- need: A step only a human can do (dashboard, secrets, DNS)
+  skills:
+  - wizard
+  after: verification
+- need: That went badly; what should change?
+  skills:
+  - retrospective
+  after: skill-creator or a knowledge/ADR update
+- need: I keep repeating the same procedure
+  skills:
+  - skill-creator
+  after: add it as a project skill
+- need: Hand the session to another agent or tomorrow-me
+  skills:
+  - handoff
+  after: the next agent starts with knowledge-first
+flows:
+- title: Main path · idea to shipped change
+  steps:
+  - - brainstorm
+    - wayfinder
+  - - decoup-be-to-spec
+  - - Approve exact revision
+  - - decoup-be-to-ticket
+  - - tdd
+    - implementation
+  - - verification
+  - - code-review
+  - - delivery (only when asked)
+  note: Specs and tickets live in .ai/knowledge of this repo; the spec reader is a read-only view.
+- title: Something is wrong
+  steps:
+  - - triage
+  - - debugging
+  - - tdd (regression test)
+  - - verification
+  - - retrospective (if it was rework)
+next:
+  knowledge-first:
+  - brainstorm
+  - debugging
+  - requirements
+  search-first:
+  - implementation
+  research:
+  - brainstorm
+  - requirements
+  triage:
+  - debugging
+  - decoup-be-to-spec
+  brainstorm:
+  - decoup-be-to-spec
+  - wayfinder
+  wayfinder:
+  - research
+  - requirements
+  requirements:
+  - decoup-be-to-spec
+  acceptance-criteria:
+  - planning
+  domain-modeling:
+  - requirements
+  - architecture
+  architecture:
+  - requirements
+  - refactoring
+  api:
+  - requirements
+  - tdd
+  simplicity-guard:
+  - planning
+  planning:
+  - decoup-be-to-ticket
+  subagent-development:
+  - verification
+  tdd:
+  - verification
+  implementation:
+  - verification
+  testing:
+  - verification
+  debugging:
+  - tdd
+  - verification
+  refactoring:
+  - verification
+  - code-review
+  performance:
+  - verification
+  security:
+  - code-review
+  ci-cd:
+  - verification
+  wizard:
+  - verification
+  verification:
+  - code-review
+  code-review:
+  - delivery
+  architecture-diff:
+  - code-review
+  delivery:
+  - knowledge-update
+  resolving-merge-conflicts:
+  - verification
+  documentation:
+  - delivery
+  knowledge-update:
+  - retrospective
+  retrospective:
+  - skill-creator
+  skill-creator:
+  - verification
+  decoup-be-to-spec:
+  - decoup-be-to-ticket
+  decoup-be-to-ticket:
+  - tdd
+  - implementation
+  handoff:
+  - knowledge-first
+  mono-to-microservices:
+  - architecture

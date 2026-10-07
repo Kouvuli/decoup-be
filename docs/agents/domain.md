@@ -4,7 +4,7 @@ Use a single documentation context: `CONTEXT.md` at the repository root and `doc
 
 Before exploring domain code, read `CONTEXT.md` and ADRs relevant to the area. Use canonical terminology in tickets, tests and code. Surface conflicts with an ADR rather than silently overriding it.
 
-`CONTEXT.md` is a glossary only. Product requirements belong in the canonical sibling `../decoup-specs/specs/`; technical structure belongs in `docs/ARCHITECTURE.md`; consequential trade-offs belong in numbered ADRs.
+`CONTEXT.md` is a glossary only. Product requirements belong in `.ai/knowledge/requirements/` (feature items; see issue-tracker.md); technical structure belongs in `docs/ARCHITECTURE.md`; consequential trade-offs belong in numbered ADRs.
 
 Create further ADRs only when a consequential decision actually lands. Introduce a context map and per-context glossaries later only if terminology genuinely diverges. Coordinate shared product term changes with the sibling repository; do not silently copy over its decisions.
 

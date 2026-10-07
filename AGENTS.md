@@ -37,7 +37,7 @@ Skill updates: `ai-skills update --check` (read-only) lists newer versions; appl
 
 ### Issue tracker
 
-Use `decoup-be-to-spec` and `decoup-be-to-ticket` for DecoUp planning. Read `docs/agents/planning.json` and `docs/agents/issue-tracker.md`. Canonical specs live in the configured sibling decoup-specs checkout; these workflows may write this repo's scoped specs there after reading its AGENTS.md. Cross-scope changes require explicit scope approval. Discovery stays in .scratch; Trello drafts/sync records live in .scratch/trello. Trello is disconnected: tickets stay as local drafts (`trello.enabled: false`).
+Use `decoup-be-to-spec` and `decoup-be-to-ticket`. Specs are feature items in `.ai/knowledge/requirements/` and tickets are items in `.ai/knowledge/work/`, both in this repo; shared contracts and the epic are pinned copies owned by another repo (`owner:`), edited there only with explicit cross-scope authority. Read `docs/agents/issue-tracker.md`. Trello is disconnected: tickets are local items (`trello.enabled: false`). `ai-skills next` says what to do next.
 
 Delivery hierarchy is Epic → Feature → User Story → Acceptance Criterion → repo-owned ticket. Trello cards are tickets, not copies of Epics or Stories; preserve verified `DE-` keys separately from stable local draft IDs.
 
@@ -100,8 +100,8 @@ Installed skills:
 - `wizard`: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI s...
 
 Project skills (owned by this repo, not managed by ai-skills; same directory):
-- `decoup-be-to-spec`: Writes or revises a DecoUp backend feature spec (or its epic) in the shared decoup-specs repo, interviewing through unresolved decisions first and keeping stabl...
-- `decoup-be-to-ticket`: Breaks an approved DecoUp backend spec into small repo-owned tickets saved as local drafts under .scratch/trello/, each mapped to its epic, spec revision, user ...
+- `decoup-be-to-spec`: Writes or revises a DecoUp backend feature spec (or epic) as a requirement item in this repo's .ai/knowledge/requirements/, interviewing through unresolved deci...
+- `decoup-be-to-ticket`: Breaks an approved DecoUp backend feature into small repo-owned tickets written as .ai/knowledge/work/ items, each mapped to its feature revision, user stories ...
 - `handoff`: Compact the current conversation into a handoff document for another agent to pick up.
 - `mono-to-microservices`: Maintain DecoUp's migration readiness during implementation, review module or contract changes, and plan incremental extraction when explicitly requested. Refre...
 
