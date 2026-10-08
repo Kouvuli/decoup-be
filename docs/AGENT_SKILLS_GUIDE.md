@@ -49,6 +49,10 @@ Installing a skill never authorizes implementation, commits, branches, pushes or
 
 ## Which skill now?
 
+In the chat, type `$next-step` (start of a session, after each step, or when unsure): it reads the project state,
+the skill map and the conversation, and answers with the stage you are in, the next skill, why, and a prompt to
+paste. Its `references/ticket-flow.md` lists the gates for implementing a ticket. From a terminal:
+
 ```bash
 ai-skills next                          # from the project state: what is due and which skill does it
 ai-skills which "what you want to do"   # from your words: the installed skills that match
