@@ -1,2 +1,12 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
+.agents/skills/docx/** -whitespace
+.claude/skills/docx/** -whitespace
+.agents/skills/floorplan/** -whitespace
+.claude/skills/floorplan/** -whitespace
+.agents/skills/pdf/** -whitespace
+.claude/skills/pdf/** -whitespace
+.agents/skills/pptx/** -whitespace
+.claude/skills/pptx/** -whitespace
+.agents/skills/xlsx/** -whitespace
+.claude/skills/xlsx/** -whitespace

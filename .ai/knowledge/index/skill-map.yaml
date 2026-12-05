@@ -7,6 +7,7 @@ stages:
   skills:
   - next-step
   - knowledge-first
+  - floorplan
   - search-first
   - research
   - triage
@@ -127,6 +128,28 @@ situations:
   skills:
   - resolving-merge-conflicts
   after: verification
+- need: I'm new to this codebase; show me a map of what's where
+  skills:
+  - floorplan
+  - knowledge-first
+  after: brainstorm or requirements with the map open; refresh it after big merges
+- need: Plan an app from a PRD before any code exists
+  skills:
+  - floorplan
+  - requirements
+  after: planning from the blueprint's parts
+- need: Draw or explain a system, flow, schema or change as a diagram
+  skills:
+  - architecture
+  - architecture-diff
+  after: documentation to put it where its readers look
+- need: The deliverable is a Word, PDF, PowerPoint or Excel file
+  skills:
+  - docx
+  - pdf
+  - pptx
+  - xlsx
+  after: verification of the file itself (opens, renders, formulas recalculate)
 - need: A raw bug report or issue came in
   skills:
   - triage
@@ -240,8 +263,22 @@ next:
   - verification
   documentation:
   - delivery
+  - docx
+  - pdf
   knowledge-update:
   - retrospective
+  floorplan:
+  - knowledge-first
+  - brainstorm
+  - requirements
+  docx:
+  - verification
+  pdf:
+  - verification
+  pptx:
+  - verification
+  xlsx:
+  - verification
   retrospective:
   - skill-creator
   skill-creator:
