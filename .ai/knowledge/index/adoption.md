@@ -3,6 +3,7 @@ title: Adoption report
 status: CONFIRMED
 generated_by: ai-skills adopt
 evidence:
+- path: .ai/knowledge/requirements/DU-BE-account-capabilities.md
 - path: .ai/knowledge/requirements/DU-BE-marketplace-order-lifecycle.md
 - path: .ai/knowledge/requirements/DU-BE-service-booking-lifecycle.md
 - path: .ai/knowledge/requirements/DU-EP-hcmc-marketplace-services-launch.md
@@ -18,6 +19,8 @@ Last run 2026-10-07T16:43:11+00:00.
 ## Converted
 
 - nothing new
+- 2026-12-05 update: `DU-EP-hcmc-marketplace-services-launch.md` to the approved revision 6 (adds DU-BE-account-capabilities and DU-MB-account-capabilities) <- `../../DecoUp/decoup-specs/epics/` (uncommitted there; the 2026-10-07 run read the committed revision 4)
+- 2026-12-05 create: `DU-BE-account-capabilities.md` (revision 1) <- `../../DecoUp/decoup-specs/specs/backend/`
 
 ## Unchanged
 
@@ -27,7 +30,6 @@ Last run 2026-10-07T16:43:11+00:00.
 - DU-SH-brand-visual-language.md: reference already pinned to the owner's current copy
 - DU-SH-marketplace-transaction-contract.md: unchanged since adoption
 - DU-SH-service-booking-contract.md: unchanged since adoption
-- DU-EP-hcmc-marketplace-services-launch.md: unchanged since adoption
 
 ## Kept in place
 
