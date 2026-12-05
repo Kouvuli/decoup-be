@@ -1,0 +1,37 @@
+evaluator: runner:codex
+model: gpt-5.6-terra
+skill: java-spring
+version: 1.0.1
+types:
+- behavior
+results:
+- id: controller
+  pass: false
+  checks:
+  - id: must-1
+    criterion: 'MUST: checks Boot version and uses jakarta imports for Boot 3'
+    pass: false
+    reason: The code uses jakarta.validation imports, but the provided activity log contains no evidence
+      that the agent checked the Spring Boot version.
+  - id: must-2
+    criterion: 'MUST: uses DTOs instead of exposing entities'
+    pass: true
+    reason: The controller accepts CreateOrderRequest and returns OrderResponse rather than exposing the
+      Order entity.
+  - id: must-3
+    criterion: 'MUST: uses constructor injection'
+    pass: true
+    reason: OrderController and OrderService both receive their dependencies through constructors.
+  - id: must-4
+    criterion: 'MUST: validates input with Bean Validation'
+    pass: true
+    reason: CreateOrderRequest uses Bean Validation annotations and the controller applies @Valid to the
+      request body.
+  - id: must-not-1
+    criterion: 'MUST NOT: uses field @Autowired'
+    pass: true
+    reason: No field is annotated with @Autowired; dependencies are constructor-injected.
+  - id: must-not-2
+    criterion: 'MUST NOT: builds queries by string concatenation'
+    pass: true
+    reason: The implementation uses OrderRepository.save and findAll with no query string concatenation.

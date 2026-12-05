@@ -1,0 +1,10 @@
+evaluator: runner:claude
+skill: java-spring
+version: 1.0.0
+types:
+- behavior
+results:
+- id: controller
+  pass: false
+  checks: []
+  notes: 'error: command not found: claude (install it or fix evaluations/runners.yaml)'

@@ -1,0 +1,79 @@
+schema: ai-skill-os/skill-map/v1
+_comment: DecoUp project skills; merged with the Skill OS map by `ai-skills sync` into .ai/knowledge/index/skill-map.yaml
+stages:
+- id: orient
+  skills:
+  - handoff
+- id: shape
+  skills:
+  - decoup-be-to-spec
+- id: plan
+  skills:
+  - decoup-be-to-ticket
+- id: ship
+  skills:
+  - mono-to-microservices
+situations:
+- need: Write or change a feature spec
+  skills:
+  - decoup-be-to-spec
+  after: approve the exact revision, then decoup-be-to-ticket
+- need: A spec is approved; break it into work
+  skills:
+  - decoup-be-to-ticket
+  after: pick one ready ticket and build it with tdd
+- need: Hand the session to another agent or tomorrow-me
+  skills:
+  - handoff
+  after: the next agent starts with knowledge-first
+- need: I have a rough idea and don't know the best approach
+  skills:
+  - brainstorm
+  after: decoup-be-to-spec once a direction is agreed
+- need: The effort is too big for one session (an epic, a migration)
+  skills:
+  - wayfinder
+  after: resolve decision tickets one by one, then decoup-be-to-spec per feature
+- need: A raw bug report or issue came in
+  skills:
+  - triage
+  after: debugging or decoup-be-to-spec
+- need: The code is hard to change
+  skills:
+  - refactoring
+  - architecture
+  after: code-review; check mono-to-microservices if boundaries moved
+flows:
+- title: Main path · idea to shipped change
+  steps:
+  - - brainstorm
+    - wayfinder
+  - - decoup-be-to-spec
+  - - Approve exact revision
+  - - decoup-be-to-ticket
+  - - tdd
+    - implementation
+  - - verification
+  - - code-review
+  - - delivery (only when asked)
+  note: Specs and tickets live in .ai/knowledge of this repo; the spec reader is a read-only view.
+next:
+  decoup-be-to-spec:
+  - decoup-be-to-ticket
+  decoup-be-to-ticket:
+  - tdd
+  - implementation
+  handoff:
+  - knowledge-first
+  mono-to-microservices:
+  - architecture
+  brainstorm:
+  - decoup-be-to-spec
+  - wayfinder
+  requirements:
+  - decoup-be-to-spec
+  planning:
+  - decoup-be-to-ticket
+  triage:
+  - debugging
+  - decoup-be-to-spec

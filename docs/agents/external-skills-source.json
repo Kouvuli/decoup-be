@@ -1,0 +1,17 @@
+{
+  "skills": [
+    {
+      "name": "handoff",
+      "provider": "Matt Pocock",
+      "repository": "https://github.com/mattpocock/skills",
+      "commit": "3cca18b368ae95cdbdebbff572ccafa662551015",
+      "sourcePath": "skills/productivity/handoff",
+      "installedPath": ".agents/skills/handoff/SKILL.md",
+      "upstreamFilesModified": false,
+      "license": ".agents/MATT_POCOCK_LICENSE",
+      "keptBecause": "no AI Skill OS equivalent yet (agent-to-agent handoff is planned as `ai-skills context --handoff`)"
+    }
+  ],
+  "scope": "decoup-be-only",
+  "managedSeparatelyFrom": "AI Skill OS (.ai/lock.yaml); these are vendored copies the OS does not manage"
+}

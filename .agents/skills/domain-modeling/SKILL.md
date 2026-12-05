@@ -1,74 +1,35 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.
+description: Models the business domain - entities and value objects, their relationships and lifecycles, invariants (rules that must always hold), aggregates and their boundaries, and a shared glossary of business terms - from the requirements and the existing code, and records it in .ai/knowledge/domain/. Use when designing new business features or data structures, when terms or rules are unclear or used inconsistently, or when asked to model the domain or write a glossary.
+license: MIT
 ---
 
-# Domain Modeling
+# Domain modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+## Purpose
+Make the business rules explicit and named, so code, tests, conversations and the database all mean the same thing.
 
-## File structure
+## When to use
+- New business areas (orders, billing, bookings); confusing or conflicting terms; rules scattered across the code; "model the domain", "write a glossary", "what are the invariants?".
 
-Most repos have a single context:
+## When NOT to use
+- Module/service structure and integrations: `architecture`. Table design and migrations: `database-engineer` / `postgres`.
+- Collecting what the client wants: `requirements`.
 
-```
-/
-├── CONTEXT.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
-```
+## Procedure
+1. **Collect the language**: nouns and verbs from requirements, tickets, UI text, code and the existing glossary (`GLOSSARY.md`, or `.ai/knowledge/domain/glossary-index.md` after `ai-skills knowledge discover`). Note synonyms (customer/user/account) and choose one term per concept with the user. While talking, challenge a term the moment it conflicts with the glossary ("the glossary says cancellation means X; you seem to mean Y - which?") and replace fuzzy words with precise ones.
+2. **Identify concepts**: entities (identity over time: Order), value objects (defined by value: Money, Address), and their relationships and cardinalities.
+3. **Stress-test with concrete scenarios**: invent edge cases that force the boundaries between concepts to be precise (an order with one item cancelled, a refund after the coupon expired).
+4. **Write the invariants** as testable statements ("an order's total never goes below zero", "a coupon applies at most once per order"). Mark each as stated in requirements, enforced in code (`file:line`), or assumed.
+5. **Describe lifecycles**: states and allowed transitions (e.g. draft -> paid -> shipped -> cancelled?) and who may trigger them.
+6. **Draw boundaries**: which concepts change together and must stay consistent in one transaction (aggregates), and which only reference each other by id.
+7. **Compare with the code**: where the code disagrees with the model, list it as a finding; do not silently pick one.
+8. **Record as terms resolve**, not in a batch at the end: the glossary in the project's `GLOSSARY.md` if it keeps one (one per bounded context, created only when the first term is settled; definitions only, no implementation details), otherwise `.ai/knowledge/domain/`; model and invariants in `.ai/knowledge/domain/` with status and evidence (`knowledge-update` conventions). Propose an ADR only when a decision is hard to reverse, surprising without context, and the result of a real trade-off.
 
-If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+## Output
+Glossary table, concept list with relationships, invariants with their source, lifecycle per entity, and code-vs-model findings.
 
-```
-/
-├── CONTEXT-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── CONTEXT.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── CONTEXT.md
-│       └── docs/adr/
-```
-
-Create files lazily: only when you have something to write. If no `CONTEXT.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
-
-## During the session
-
-### Challenge against the glossary
-
-When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
-
-### Sharpen fuzzy language
-
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
-
-### Discuss concrete scenarios
-
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
-
-### Cross-reference with code
-
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
-
-### Update CONTEXT.md inline
-
-When a term is resolved, update `CONTEXT.md` right there. Don't batch these up: capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
-
-`CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
-
-### Offer ADRs sparingly
-
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+## Failure modes
+- Mirroring the database tables instead of the business rules.
+- Inventing rules or states the business never stated, presented as facts.
+- Several names for one concept, or one name for several.

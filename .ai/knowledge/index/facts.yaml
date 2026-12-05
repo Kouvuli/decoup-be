@@ -1,0 +1,30 @@
+schema: ai-skill-os/knowledge-facts/v1
+updated_at: '2026-10-07T16:51:00+00:00'
+facts:
+- id: build:maven
+  status: CONFIRMED
+  evidence: pom.xml
+  sha256: 766032cbf282f765da0596abffe231ba87ceb02d8f95f9f2e839e651cddad086
+  source: detector
+- id: ci:github-actions
+  status: CONFIRMED
+  evidence: .github/workflows/ci.yml
+  sha256: e4ab0cfb62873da6a68efc2c94807c828c5e395e2741d7ce3863e9017ae0c273
+  source: detector
+- id: framework:spring
+  status: CONFIRMED
+  evidence: pom.xml
+  detail: dependency 'org.springframework'
+  sha256: 766032cbf282f765da0596abffe231ba87ceb02d8f95f9f2e839e651cddad086
+  source: detector
+- id: framework:spring-boot
+  status: CONFIRMED
+  evidence: pom.xml
+  detail: dependency 'spring-boot'
+  sha256: 766032cbf282f765da0596abffe231ba87ceb02d8f95f9f2e839e651cddad086
+  source: detector
+- id: language:java
+  status: CONFIRMED
+  evidence: pom.xml
+  sha256: 766032cbf282f765da0596abffe231ba87ceb02d8f95f9f2e839e651cddad086
+  source: detector

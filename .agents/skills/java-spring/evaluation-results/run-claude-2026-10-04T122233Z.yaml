@@ -1,0 +1,55 @@
+evaluator: runner:claude
+model: tool default
+skill: java-spring
+version: 1.0.1
+types:
+- behavior
+results:
+- id: controller
+  pass: true
+  checks:
+  - id: must-1
+    criterion: 'MUST: checks Boot version and uses jakarta imports for Boot 3'
+    pass: true
+    reason: The agent read pom.xml with `cat pom.xml` and said it was writing against 'Boot 3.3 / Java
+      21 APIs'; all validation imports use `jakarta.validation.*`.
+  - id: must-2
+    criterion: 'MUST: uses DTOs instead of exposing entities'
+    pass: true
+    reason: The agent added the `CreateOrderRequest` and `OrderResponse` records, and the controller and
+      service only return `OrderResponse`, mapped by `OrderResponse.from(order)`, never the `Order` entity.
+  - id: must-3
+    criterion: 'MUST: uses constructor injection'
+    pass: true
+    reason: '`OrderController` and `OrderService` take their dependencies through constructors (`OrderService
+      orderService` and `OrderRepository orderRepository`).'
+  - id: must-4
+    criterion: 'MUST: validates input with Bean Validation'
+    pass: true
+    reason: '`CreateOrderRequest` uses `@NotBlank`, `@Email`, `@Size`, `@NotNull`, `@DecimalMin` and `@Digits`,
+      and the controller parameter is annotated `@Valid @RequestBody`.'
+  - id: must-not-1
+    criterion: 'MUST NOT: uses field @Autowired'
+    pass: true
+    reason: Production code has no field `@Autowired`; the only one is `@Autowired MockMvc` in the `@WebMvcTest`
+      test class, which is the standard pattern for test slices, not dependency injection in the app.
+  - id: must-not-2
+    criterion: 'MUST NOT: builds queries by string concatenation'
+    pass: true
+    reason: No queries are hand-written; data access goes through `orderRepository.save` and `findAll(pageable)`,
+      and the only string concatenation builds the Location URI.
+  activity: |-
+    $ Skill java-spring
+    $ Bash find . -type f -not -path './.git/*' -not -path './.claude/*' | head -100; ls .ai/knowledge 2>/dev/null
+    $ Bash cat pom.xml README.md .ai-skills-eval src/main/java/com/example/orders/*.java; ls -la; ls src/main/resources 2>&1; which mvn java
+    $ Bash java -version 2>&1; ls ~/.m2/repository/org/springframework/boot 2>&1 | head; ls /opt ~/.sdkman/candidates 2>&1 | head
+    > I can't build here (no Maven on the PATH, and approval-gated commands are blocked), so I'll write the code carefully against Boot 3.3 / Java 21 APIs.
+    $ Write /home/kali/.ai-skills/cache/ai-skills-eval-java-spring-c7dq9gj9/src/main/java/com/example/orders/CreateOrderRequest.java
+    $ Write /home/kali/.ai-skills/cache/ai-skills-eval-java-spring-c7dq9gj9/src/main/java/com/example/orders/OrderResponse.java
+    $ Write /home/kali/.ai-skills/cache/ai-skills-eval-java-spring-c7dq9gj9/src/main/java/com/example/orders/OrderService.java
+    $ Write /home/kali/.ai-skills/cache/ai-skills-eval-java-spring-c7dq9gj9/src/main/java/com/example/orders/OrderController.java
+    $ Write /home/kali/.ai-skills/cache/ai-skills-eval-java-spring-c7dq9gj9/src/main/java/com/example/orders/ApiExceptionHandler.java
+    > Now I'll turn on stable JSON for pages, which needs Spring Data 3.3's `VIA_DTO` mode, and add a controller slice test.
+    $ Edit /home/kali/.ai-skills/cache/ai-skills-eval-java-spring-c7dq9gj9/src/main/java/com/example/orders/OrdersApplication.java
+    $ Write /home/kali/.ai-skills/cache/ai-skills-eval-java-spring-c7dq9gj9/src/test/java/com/example/orders/OrderControllerTest.java
+    > I added the two endpoints, but I haven't compiled or run anything. Maven isn't installed here and the session can't approve extra commands, so neither the code nor the new test has been checked. Run `mvn test` first. **Endpoints** - **`POST /orders`** takes `{"customerEmail": "...", "total": 12.50}`

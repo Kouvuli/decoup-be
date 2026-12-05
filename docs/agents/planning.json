@@ -1,16 +1,15 @@
 {
   "scope": "backend",
-  "specRepository": "../decoup-specs",
-  "specDirectory": "specs/backend",
-  "specViewerBaseUrl": null,
-  "specSourceBaseUrl": null,
   "trello": {
     "enabled": false,
     "boardId": null,
     "listId": null,
     "labelIds": [],
-    "draftDirectory": ".scratch/trello",
+    "draftDirectory": ".ai/knowledge/work",
     "requireApprovedSpec": true,
     "requirePublicationApproval": true
-  }
+  },
+  "specItems": ".ai/knowledge/requirements",
+  "ticketItems": ".ai/knowledge/work",
+  "specReader": "../decoup-specs (read-only view; `npm run catalog` there)"
 }

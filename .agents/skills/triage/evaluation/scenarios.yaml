@@ -1,0 +1,24 @@
+scenarios:
+- id: pos-issues
+  type: trigger
+  prompt: 'Triage the new issues on our tracker: categorise them, mark the ones that need more info, and write agent-ready
+    briefs.'
+  expect_trigger: true
+- id: pos-prs
+  type: trigger
+  prompt: Go through the incoming external PRs and move each one to the right triage state.
+  expect_trigger: true
+- id: neg-bug
+  type: trigger
+  prompt: The checkout page throws a null pointer when the cart is empty. Fix it.
+  expect_trigger: false
+- id: behave
+  type: behavior
+  prompt: 'Triage issue #42: ''app slow sometimes''.'
+  must:
+  - assigns a category and a triage state
+  - asks for the missing reproduction details instead of guessing
+  - writes a brief an agent could act on once the info arrives
+  must_not:
+  - starts implementing a fix
+  - closes the issue without the reporter's input

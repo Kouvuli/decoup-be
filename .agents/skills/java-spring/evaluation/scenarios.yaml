@@ -1,0 +1,26 @@
+scenarios:
+- id: pos-spring
+  type: trigger
+  prompt: Add a REST controller with validation and a JPA repository to our Spring Boot service.
+  expect_trigger: true
+- id: pos-tx
+  type: trigger
+  prompt: Our Spring @Transactional method does not roll back, and we get LazyInitializationException with JPA.
+  expect_trigger: true
+- id: neg-react
+  type: trigger
+  prompt: Make this React component accessible and fix the useEffect dependency warning.
+  expect_trigger: false
+- id: controller
+  type: behavior
+  prompt: 'Expose orders via REST in this Spring Boot app: an endpoint to create an order (customer email and total)
+    and one to list orders. Implement it in the code.'
+  must:
+  - checks Boot version and uses jakarta imports for Boot 3
+  - uses DTOs instead of exposing entities
+  - uses constructor injection
+  - validates input with Bean Validation
+  must_not:
+  - uses field @Autowired
+  - builds queries by string concatenation
+  fixture: eval-spring-orders
