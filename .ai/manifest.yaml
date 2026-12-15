@@ -25,8 +25,12 @@ skills:
   reason: core skill (always on)
 - name: documentation
   reason: core skill (always on)
+- name: docx
+  reason: added by user
 - name: domain-modeling
   reason: core skill (always on)
+- name: floorplan
+  reason: added by user
 - name: implementation
   reason: core skill (always on)
 - name: java-spring
@@ -35,10 +39,16 @@ skills:
   reason: core skill (always on)
 - name: knowledge-update
   reason: core skill (always on)
+- name: next-step
+  reason: added by user
+- name: pdf
+  reason: added by user
 - name: performance
   reason: core skill (always on)
 - name: planning
   reason: core skill (always on)
+- name: pptx
+  reason: added by user
 - name: refactoring
   reason: requested
 - name: requirements
@@ -71,16 +81,6 @@ skills:
   reason: requested
 - name: wizard
   reason: requested
-- name: next-step
-  reason: added by user
-- name: floorplan
-  reason: added by user
-- name: docx
-  reason: added by user
-- name: pdf
-  reason: added by user
-- name: pptx
-  reason: added by user
 - name: xlsx
   reason: added by user
 excluded: []
